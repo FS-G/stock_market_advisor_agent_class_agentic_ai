@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Market Researcher</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown-dark.min.css"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero-badge">Multi-Agent · LangGraph</div>
+        <h1>Stock Market Researcher</h1>
+        <p class="subtitle">
+          Research → Fundamental → Technical → Sentiment → Critic → Reporter,
+          streamed live as the agents reason and hand off.
+        </p>
+      </header>
+
+      <section class="composer">
+        <textarea
+          id="query"
+          rows="2"
+          placeholder="Ask a stock research question..."
+        >Is Apple (AAPL) a buy for a 3-year hold at its current price in 2026?</textarea>
+        <button id="run">Analyze</button>
+      </section>
+
+      <section class="panel kb">
+        <div class="panel-head">
+          <h2>Knowledge Base (RAG)</h2>
+          <span id="kb-status" class="pill idle">documents</span>
+        </div>
+        <div class="kb-upload">
+          <input id="kb-file" type="file" accept=".pdf,.csv,.txt,.md" />
+          <button id="kb-upload-btn">Upload</button>
+          <button id="kb-refresh-btn" class="ghost">Refresh</button>
+        </div>
+        <p id="kb-message" class="kb-message"></p>
+        <ul id="kb-list" class="kb-list"></ul>
+      </section>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Live Agent Activity</h2>
+            <span id="status-pill" class="pill idle">idle</span>
+          </div>
+          <div id="timeline" class="timeline"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Research Note</h2></div>
+          <article id="report" class="markdown-body report-empty">
+            The research note will appear here once the Critic approves the evidence.
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+    <script>
+      // Backend base URL. Change this if your API runs elsewhere.
+      window.API_BASE = "http://localhost:8000";
+    </script>
+    <script src="/app.js"></script>
+  </body>
+</html>
